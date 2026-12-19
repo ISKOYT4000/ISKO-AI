@@ -2,53 +2,45 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0c1422">
-  <title>ISKO AI — твой ИИ-помощник</title>
-  <link rel="stylesheet" href="/style.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090611">
+  <title>ISKO AI</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090611;--panel:#151020;--purple:#a855f7;--pink:#e879f9;--muted:#a99bb9}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3b1760 0,transparent 55%),var(--bg);color:#fff;font:16px system-ui;min-height:100vh}
+    .app{max-width:760px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+    header{height:68px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #39234d}
+    .logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-weight:900;font-size:22px;background:linear-gradient(135deg,#7c3aed,#e879f9);box-shadow:0 0 22px #a855f766}
+    .brand{font-weight:800;letter-spacing:.5px}.status{font-size:11px;color:#c4a5fd}
+    #chat{flex:1;padding:22px 2px 18px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+    .welcome{text-align:center;margin:auto 0;color:var(--muted)}.welcome h1{font-size:30px;color:white;margin:0 0 8px}.welcome p{margin:0}
+    .bubble{max-width:88%;padding:13px 15px;border-radius:18px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+    .user{align-self:flex-end;background:linear-gradient(135deg,#6d28d9,#9333ea);box-shadow:0 0 18px #9333ea33}
+    .ai{align-self:flex-start;background:#1a1425;border:1px solid #4c2b68}
+    .composer{display:flex;gap:9px;padding:12px 0 18px;border-top:1px solid #39234d}
+    textarea{resize:none;min-height:48px;max-height:120px;flex:1;background:#171020;color:white;border:1px solid #573574;border-radius:16px;padding:13px;font:inherit;outline:none}
+    textarea:focus{border-color:var(--pink);box-shadow:0 0 12px #c026d333}
+    button{width:50px;border:0;border-radius:15px;color:white;font-size:21px;background:linear-gradient(135deg,#7c3aed,#c026d3);box-shadow:0 0 18px #a855f755}
+    button:disabled{opacity:.5} .hint{text-align:center;color:#8c7c9d;font-size:11px;padding-bottom:10px}
+  </style>
 </head>
-<body>
-  <div class="app">
-    <aside class="sidebar" id="sidebar">
-      <div class="brand"><div class="brand-mark">✦</div><span>ISKO <b>AI</b></span></div>
-      <button class="new-chat" id="newChat">＋ <span>Новый чат</span></button>
-      <div class="side-label">ТВОИ ЧАТЫ</div>
-      <div class="history" id="history"><p class="empty-history">Здесь появятся твои диалоги</p></div>
-      <div class="sidebar-bottom"><div class="status-dot"></div><span>Ночной режим включён</span></div>
-    </aside>
-
-    <main class="main">
-      <header class="topbar">
-        <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Открыть меню">☰</button>
-        <div class="top-title">ISKO AI <span class="online"><i></i> помощник</span></div>
-        <button class="icon-btn" id="clearBtn" title="Очистить чат" aria-label="Очистить чат">↻</button>
-      </header>
-
-      <section class="conversation" id="conversation">
-        <div class="welcome" id="welcome">
-          <div class="orb"><span>✦</span></div>
-          <p class="eyebrow">ТВОЙ УМНЫЙ ПОМОЩНИК</p>
-          <h1>Привет! Я <em>ISKO AI</em></h1>
-          <p class="welcome-sub">Чем займёмся сегодня?</p>
-          <div class="suggestions">
-            <button class="suggestion" data-prompt="Объясни простыми словами, как работает искусственный интеллект."><span>✧</span><b>Объяснить тему</b><small>Понятно и по шагам</small></button>
-            <button class="suggestion" data-prompt="Помоги придумать идею для собственного сайта."><span>⌘</span><b>Придумать идею</b><small>Для проекта или игры</small></button>
-            <button class="suggestion" data-prompt="Помоги написать простой HTML-сайт и объясни код."><span>‹/›</span><b>Написать код</b><small>Сайты и программы</small></button>
-            <button class="suggestion" data-prompt="Составь план изучения английского языка для начинающего."><span>▤</span><b>Учиться новому</b><small>План и объяснения</small></button>
-          </div>
-        </div>
-        <div class="messages" id="messages" aria-live="polite"></div>
-      </section>
-
-      <footer class="composer-wrap">
-        <form class="composer" id="chatForm">
-          <textarea id="prompt" rows="1" placeholder="Напиши сообщение ISKO AI..." aria-label="Сообщение"></textarea>
-          <button class="send-btn" id="sendBtn" type="submit" aria-label="Отправить">↑</button>
-        </form>
-        <p class="disclaimer">ISKO AI может ошибаться. Проверяй важную информацию.</p>
-      </footer>
-    </main>
-  </div>
-  <script src="/app.js"></script>
-</body>
-</html>
+<body><main class="app">
+  <header><div class="logo">I</div><div><div class="brand">ISKO AI</div><div class="status">● NEON MODE</div></div></header>
+  <section id="chat"><div class="welcome" id="welcome"><h1>Привет! Я ISKO AI</h1><p>Твой ИИ-помощник. Задай любой вопрос.</p></div></section>
+  <form class="composer" id="form"><textarea id="message" rows="1" placeholder="Напиши сообщение..." aria-label="Сообщение"></textarea><button id="send" aria-label="Отправить">↑</button></form>
+  <div class="hint">ISKO AI может ошибаться. Проверяй важную информацию.</div>
+</main>
+<script>
+const chat=document.querySelector('#chat'), form=document.querySelector('#form'), input=document.querySelector('#message'), send=document.querySelector('#send');
+function bubble(text,who){document.querySelector('#welcome')?.remove();const el=document.createElement('div');el.className='bubble '+who;el.textContent=text;chat.append(el);chat.scrollTop=chat.scrollHeight;return el}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();const prompt=input.value.trim();if(!prompt)return;
+ bubble(prompt,'user');input.value='';send.disabled=true;const waiting=bubble('Думаю…','ai');
+ try{
+   const res=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:prompt})});
+   const data=await res.json();if(!res.ok)throw new Error(data.error||'Ошибка сервера');
+   waiting.textContent=data.reply||'Не удалось получить ответ.';
+ }catch(err){waiting.textContent='Пока ИИ не подключён или сервер недоступен. Настроим сервер и API-ключ на следующем шаге.';}
+ finally{send.disabled=false;input.focus();chat.scrollTop=chat.scrollHeight}
+});
+</script></body></html>
