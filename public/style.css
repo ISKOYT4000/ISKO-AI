@@ -1,0 +1,294 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080d18;
+  color: #eaf0ff;
+  font-family: Arial, sans-serif;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  background: #0c1422;
+  border-right: 1px solid #202c40;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 23px;
+  font-weight: bold;
+  margin-bottom: 35px;
+}
+
+.brand b {
+  color: #8b75ff;
+}
+
+.brand-mark {
+  color: #a995ff;
+  font-size: 30px;
+}
+
+.new-chat {
+  background: #171f33;
+  border: 1px solid #354361;
+  color: white;
+  padding: 13px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+.side-label {
+  color: #78869f;
+  font-size: 11px;
+  margin: 30px 0 15px;
+}
+
+.history {
+  flex: 1;
+}
+
+.empty-history {
+  color: #78869f;
+  font-size: 13px;
+}
+
+.sidebar-bottom {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #8b9ab2;
+  font-size: 12px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: #6ddeb0;
+  border-radius: 50%;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  height: 70px;
+  padding: 0 25px;
+  border-bottom: 1px solid #202c40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top-title {
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.online {
+  font-size: 12px;
+  color: #8b9ab2;
+  margin-left: 8px;
+}
+
+.online i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #6ddeb0;
+  border-radius: 50%;
+}
+
+.icon-btn {
+  background: #172238;
+  color: white;
+  border: 1px solid #354361;
+  border-radius: 10px;
+  padding: 9px 13px;
+  font-size: 18px;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+.conversation {
+  flex: 1;
+  padding: 35px 20px;
+  overflow-y: auto;
+}
+
+.welcome {
+  max-width: 700px;
+  margin: 45px auto;
+  text-align: center;
+}
+
+.orb {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 25px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+  color: white;
+  background: linear-gradient(135deg,#654cff,#171c50);
+  box-shadow: 0 0 45px #765cff55;
+}
+
+.eyebrow {
+  color: #a995ff;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 17px;
+}
+
+h1 {
+  font-size: 36px;
+}
+
+h1 em {
+  color: #9b86ff;
+  font-style: normal;
+}
+
+.welcome-sub {
+  color: #9aa8c0;
+  margin: 15px 0 35px;
+}
+
+.suggestions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.suggestion {
+  text-align: left;
+  background: #111c30;
+  border: 1px solid #263650;
+  color: white;
+  border-radius: 14px;
+  padding: 19px;
+  transition: .2s;
+}
+
+.suggestion:hover {
+  border-color: #907aff;
+  background: #192440;
+}
+
+.suggestion span {
+  display: block;
+  color: #a995ff;
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.suggestion b {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.suggestion small {
+  color: #8291aa;
+}
+
+.messages {
+  max-width: 750px;
+  margin: auto;
+  width: 100%;
+}
+
+.composer-wrap {
+  padding: 15px 20px 20px;
+  max-width: 850px;
+  width: 100%;
+  margin: auto;
+}
+
+.composer {
+  display: flex;
+  align-items: center;
+  background: #111c30;
+  border: 1px solid #344360;
+  border-radius: 16px;
+  padding: 10px;
+}
+
+.composer textarea {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  color: white;
+  padding: 12px;
+  font-size: 15px;
+}
+
+.send-btn {
+  background: #8065ff;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  width: 43px;
+  height: 43px;
+  font-size: 24px;
+}
+
+.disclaimer {
+  text-align: center;
+  color: #66758d;
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+@media(max-width:700px) {
+  .sidebar {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .welcome {
+    margin: 25px auto;
+  }
+
+  h1 {
+    font-size: 27px;
+  }
+
+  .suggestions {
+    grid-template-columns: 1fr;
+  }
+
+  .conversation {
+    padding: 20px 14px;
+  }
+}
