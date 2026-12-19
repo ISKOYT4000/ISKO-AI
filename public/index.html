@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c1422">
+  <title>ISKO AI — твой ИИ-помощник</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">✦</div><span>ISKO <b>AI</b></span></div>
+      <button class="new-chat" id="newChat">＋ <span>Новый чат</span></button>
+      <div class="side-label">ТВОИ ЧАТЫ</div>
+      <div class="history" id="history"><p class="empty-history">Здесь появятся твои диалоги</p></div>
+      <div class="sidebar-bottom"><div class="status-dot"></div><span>Ночной режим включён</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Открыть меню">☰</button>
+        <div class="top-title">ISKO AI <span class="online"><i></i> помощник</span></div>
+        <button class="icon-btn" id="clearBtn" title="Очистить чат" aria-label="Очистить чат">↻</button>
+      </header>
+
+      <section class="conversation" id="conversation">
+        <div class="welcome" id="welcome">
+          <div class="orb"><span>✦</span></div>
+          <p class="eyebrow">ТВОЙ УМНЫЙ ПОМОЩНИК</p>
+          <h1>Привет! Я <em>ISKO AI</em></h1>
+          <p class="welcome-sub">Чем займёмся сегодня?</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Объясни простыми словами, как работает искусственный интеллект."><span>✧</span><b>Объяснить тему</b><small>Понятно и по шагам</small></button>
+            <button class="suggestion" data-prompt="Помоги придумать идею для собственного сайта."><span>⌘</span><b>Придумать идею</b><small>Для проекта или игры</small></button>
+            <button class="suggestion" data-prompt="Помоги написать простой HTML-сайт и объясни код."><span>‹/›</span><b>Написать код</b><small>Сайты и программы</small></button>
+            <button class="suggestion" data-prompt="Составь план изучения английского языка для начинающего."><span>▤</span><b>Учиться новому</b><small>План и объяснения</small></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <textarea id="prompt" rows="1" placeholder="Напиши сообщение ISKO AI..." aria-label="Сообщение"></textarea>
+          <button class="send-btn" id="sendBtn" type="submit" aria-label="Отправить">↑</button>
+        </form>
+        <p class="disclaimer">ISKO AI может ошибаться. Проверяй важную информацию.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
